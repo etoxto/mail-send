@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: send
+  datasource:
+    url: ${MAIL_PG_URL}
+    username: ${MAIL_PG_USER}
+    password: ${MAIL_PG_PASS}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    properties:
+      spring.json.add.type.headers: false
+app:
+  kafka:
+    topics:
+      outgoing-mail: outgoing-mail
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
