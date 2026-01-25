@@ -5,7 +5,7 @@ import java.util.List;
 public class OutgoingMailEvent {
 
     private Long messageId;
-    private Long userId;
+    private String userId;
     private String from;
     private List<String> to;
     private List<String> cc;
@@ -18,7 +18,7 @@ public class OutgoingMailEvent {
     }
 
     public OutgoingMailEvent(Long messageId,
-                             Long userId,
+                             String userId,
                              String from,
                              List<String> to,
                              List<String> cc,
@@ -43,11 +43,11 @@ public class OutgoingMailEvent {
         this.messageId = messageId;
     }
 
-    public Long getUserId() {
+    public String getUserId() {
         return userId;
     }
 
-    public void setUserId(Long userId) {
+    public void setUserId(String userId) {
         this.userId = userId;
     }
 

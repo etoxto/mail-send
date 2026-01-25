@@ -1,0 +1,1 @@
+ALTER TABLE messages ALTER COLUMN received_at DROP NOT NULL;

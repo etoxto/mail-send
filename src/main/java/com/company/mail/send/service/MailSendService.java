@@ -78,7 +78,7 @@ public class MailSendService {
     }
 
     private void applyMessageData(MessageEntity entity,
-                                  Long userId,
+                                  String userId,
                                   String from,
                                   List<String> to,
                                   List<String> cc,

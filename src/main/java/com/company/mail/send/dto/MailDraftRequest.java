@@ -2,15 +2,15 @@ package com.company.mail.send.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.util.ArrayList;
 import java.util.List;
 
 public class MailDraftRequest {
 
-    @NotNull
-    private Long userId;
+    @NotBlank
+    private String userId;
 
     @NotBlank
     @Email
@@ -29,11 +29,11 @@ public class MailDraftRequest {
     @Size(max = 20000)
     private String bodyHtml;
 
-    public Long getUserId() {
+    public String getUserId() {
         return userId;
     }
 
-    public void setUserId(Long userId) {
+    public void setUserId(String userId) {
         this.userId = userId;
     }
 
